@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bileje.biz — Çakylyk dörediji</title>
+  <style>
+    :root {
+      --bg-top: #fff5f8;
+      --bg-bot: #ffe0ea;
+      --card: #ffffff;
+      --pink: #ff4d8d;
+      --pink-dark: #d62869;
+      --soft: #fff0f5;
+      --text: #2a1620;
+      --muted: #7c5c6b;
+      --border: #f6d5e0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, var(--bg-top), var(--bg-bot));
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 20px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.9); opacity: 0; }
+      15% { opacity: 0.4; }
+      100% { transform: translateY(-110vh) scale(1.25); opacity: 0; }
+    }
+    .wrap {
+      width: 100%;
+      max-width: 450px;
+      position: relative;
+      z-index: 1;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 28px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 50px rgba(214, 40, 105, 0.14);
+      border: 1px solid var(--border);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--pink-dark);
+    }
+    .lang-switch {
+      display: flex;
+      gap: 4px;
+      background: var(--soft);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--pink);
+      color: #fff;
+    }
+    .hero-emoji {
+      text-align: center;
+      font-size: 52px;
+      margin: 6px 0 4px;
+    }
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-size: 25px;
+      color: var(--text);
+    }
+    .sub {
+      margin: 6px 0 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .templates {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tpl {
+      border: 1.5px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .tpl.active {
+      border-color: var(--pink);
+      background: #ffe3ee;
+      color: var(--pink-dark);
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 10px 0 5px;
+      color: var(--text);
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      background: #fff;
+    }
+    input:focus, textarea:focus { border-color: var(--pink); }
+    textarea { min-height: 82px; resize: vertical; }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 15px;
+      background: var(--soft);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 17px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(214, 40, 105, 0.28);
+    }
+    .btn-soft {
+      background: var(--soft);
+      color: var(--pink-dark);
+      margin-top: 8px;
+    }
+    .share-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 15px;
+      background: var(--soft);
+      border: 1.5px dashed var(--pink);
+      font-size: 12px;
+      word-break: break-all;
+    }
+    .invite-meta {
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 16px;
+      background: var(--soft);
+      font-size: 14px;
+      color: var(--pink-dark);
+      text-align: center;
+      font-weight: 600;
+    }
+    .arena {
+      margin-top: 20px;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      flex-wrap: wrap;
+    }
+    .yes-btn, .no-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 13px 26px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .yes-btn {
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      color: #fff;
+    }
+    .no-btn {
+      background: #f1f3f5;
+      color: #495057;
+      transition: transform 0.14s ease;
+    }
+    .result {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 18px;
+      background: #fff0f6;
+      border: 1.5px solid var(--pink);
+      text-align: center;
+      font-weight: 700;
+      color: var(--pink-dark);
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+  <div class="wrap">
+    <div class="card" id="creatorView">
+      <div class="topbar">
+        <div class="brand"><span>💗</span><span>Bileje.biz</span></div>
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="tk" onclick="setLang('tk')">TK</button>
+          <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+          <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+
+      <div class="hero-emoji" id="tplEmoji">☕</div>
+      <h1 id="tTitle">Owadan çakylyk döret</h1>
+      <p class="sub" id="tSub">Söýgüliňe ýa-da dostuňа çakylyk ýasap, salgysyny iber</p>
+
+      <div class="templates" id="tplList">
+        <button type="button" class="tpl active" data-emoji="☕" data-key="coffee" onclick="pickTpl(this)">☕ Kofe</button>
+        <button type="button" class="tpl" data-emoji="🌹" data-key="date" onclick="pickTpl(this)">🌹 Randewu</button>
+        <button type="button" class="tpl" data-emoji="🎂" data-key="bday" onclick="pickTpl(this)">🎂 Doglan gün</button>
+        <button type="button" class="tpl" data-emoji="🎬" data-key="cinema" onclick="pickTpl(this)">🎬 Kino</button>
+      </div>
+
+      <label id="lFrom">Kimden</label>
+      <input id="fFrom" placeholder="Jemşit" />
+
+      <label id="lTo">Kime</label>
+      <input id="fTo" placeholder="Ezizim" />
+
+      <label id="lMsg">Çakylyk haty</label>
+      <textarea id="fMsg" placeholder="Bileje owadan agşam geçireli?"></textarea>
+
+      <label id="lWhen">Wagt we ýer</label>
+      <input id="fWhen" placeholder="19:30, Kofeýhana" />
+
+      <div class="toggle-row">
+        <span id="lRun">Gaçýan «Ýok» düwmesi</span>
+        <input type="checkbox" id="fRun" checked style="width:auto;transform:scale(1.25);" />
+      </div>
+
+      <button class="btn btn-primary" id="btnMake" onclick="createInvite()">Salgy döret</button>
+      <div class="share-box" id="shareBox"></div>
+      <button class="btn btn-soft hidden" id="btnCopy" onclick="copyInvite()">Salgyny kopiýala</button>
+      <button class="btn btn-soft hidden" id="btnPreview" onclick="previewInvite()">Çakylygy aç</button>
+    </div>
+
+    <div class="card hidden" id="viewerView">
+      <div class="topbar">
+        <div class="brand"><span>💗</span><span>Bileje.biz</span></div>
+        <button class="lang-btn active" onclick="backToCreator()">+</button>
+      </div>
+      <div class="hero-emoji" id="vEmoji">☕</div>
+      <h1 id="vHeading">Bileje çykalymy?</h1>
+      <p class="sub" id="vMsg"></p>
+      <div class="invite-meta" id="vMeta"></div>
+
+      <div class="arena" id="arena">
+        <button class="yes-btn" id="btnYes" onclick="acceptInvite()">Hawa! 💖</button>
+        <button class="no-btn" id="btnNo" onmouseover="dodgeNo()" ontouchstart="dodgeNo()">Ýok</button>
+      </div>
+      <div class="result" id="resultBox"></div>
+      <button class="btn btn-soft" id="btnNew" onclick="backToCreator()">Özüňkiňi döret</button>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      tk: {
+        title: "Owadan çakylyk döret",
+        sub: "Söýgüliňe ýa-da dostuňа çakylyk ýasap, salgysyny iber",
+        from: "Kimden", to: "Kime", msg: "Çakylyk haty", when: "Wagt we ýer",
+        run: "Gaçýan «Ýok» düwmesi", make: "Salgy döret", copy: "Salgyny kopiýala",
+        copied: "Salgy kopiýalandy!", open: "Çakylygy aç", yes: "Hawa! 💖",
+        no: "Ýok", ask: (to) => `${to}, bileje çykalymy?`,
+        accepted: "🎉 Ajaýyp! Jogap: Hawa! Duşuşýançak!",
+        newBtn: "Özüňkiňi döret"
+      },
+      ru: {
+        title: "Создай милое приглашение",
+        sub: "Сделай приглашение на свидание или встречу и отправь ссылку",
+        from: "От кого", to: "Кому", msg: "Текст приглашения", when: "Время и место",
+        run: "Убегающая кнопка «Нет»", make: "Создать ссылку", copy: "Скопировать ссылку",
+        copied: "Ссылка скопирована!", open: "Открыть", yes: "Да! 💖",
+        no: "Нет", ask: (to) => `${to}, пойдём вместе?`,
+        accepted: "🎉 Супер! Ответ: Да! До встречи!",
+        newBtn: "Создать своё"
+      },
+      en: {
+        title: "Create a cute invite",
+        sub: "Make a date or hangout invitation and share the link",
+        from: "From", to: "To", msg: "Invitation message", when: "Time & place",
+        run: "Runaway “No” button", make: "Create link", copy: "Copy link",
+        copied: "Link copied!", open: "Open invite", yes: "Yes! 💖",
+        no: "No", ask: (to) => `${to}, wanna go out?`,
+        accepted: "🎉 Yay! Answer: Yes! See you soon!",
+        newBtn: "Make your own"
+      }
+    };
+
+    let currentLang = "tk";
+    let currentEmoji = "☕";
+    let currentKey = "coffee";
+    let generatedLink = "";
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll(".lang-btn[data-lang]").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+      const t = I18N[lang];
+      tTitle.textContent = t.title;
+      tSub.textContent = t.sub;
+      lFrom.textContent = t.from;
+      lTo.textContent = t.to;
+      lMsg.textContent = t.msg;
+      lWhen.textContent = t.when;
+      lRun.textContent = t.run;
+      btnMake.textContent = t.make;
+      btnCopy.textContent = t.copy;
+      btnPreview.textContent = t.open;
+      btnYes.textContent = t.yes;
+      btnNo.textContent = t.no;
+      btnNew.textContent = t.newBtn;
+    }
+
+    function pickTpl(el) {
+      document.querySelectorAll(".tpl").forEach(x => x.classList.remove("active"));
+      el.classList.add("active");
+      currentEmoji = el.dataset.emoji;
+      currentKey = el.dataset.key;
+      tplEmoji.textContent = currentEmoji;
+    }
+
+    function encodePayload(obj) {
+      return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+    }
+    function decodePayload(str) {
+      return JSON.parse(decodeURIComponent(escape(atob(str))));
+    }
+
+    function createInvite() {
+      const payload = {
+        lang: currentLang,
+        emoji: currentEmoji,
+        key: currentKey,
+        from: fFrom.value.trim() || "Bileje",
+        to: fTo.value.trim() || "Sen",
+        msg: fMsg.value.trim() || "Bileje owadan wagt geçireli!",
+        when: fWhen.value.trim() || "Şu agşam",
+        run: fRun.checked ? 1 : 0
+      };
+      const code = encodeURIComponent(encodePayload(payload));
+      generatedLink = `${location.origin}${location.pathname}?invite=${code}`;
+      shareBox.style.display = "block";
+      shareBox.textContent = generatedLink;
+      btnCopy.classList.remove("hidden");
+      btnPreview.classList.remove("hidden");
+    }
+
+    function copyInvite() {
+      if (!generatedLink) return;
+      navigator.clipboard?.writeText(generatedLink);
+      alert(I18N[currentLang].copied);
+    }
+
+    function previewInvite() {
+      if (generatedLink) location.href = generatedLink;
+    }
+
+    function dodgeNo() {
+      const params = new URLSearchParams(location.search);
+      const raw = params.get("invite");
+      if (raw) {
+        try {
+          const p = decodePayload(decodeURIComponent(raw));
+          if (!p.run) return;
+        } catch (e) {}
+      }
+      const dx = (Math.random() - 0.5) * 210;
+      const dy = (Math.random() - 0.5) * 90;
+      btnNo.style.transform = `translate(${dx}px, ${dy}px)`;
+    }
+
+    function acceptInvite() {
+      const t = I18N[currentLang];
+      arena.classList.add("hidden");
+      resultBox.style.display = "block";
+      resultBox.textContent = t.accepted;
+    }
+
+    function backToCreator() {
+      location.href = `${location.origin}${location.pathname}`;
+    }
+
+    (function spawnHearts() {
+      const symbols = ["💗", "💖", "💕", "🌸"];
+      for (let i = 0; i < 14; i++) {
+        const s = document.createElement("div");
+        s.className = "heart";
+        s.textContent = symbols[i % symbols.length];
+        s.style.left = Math.random() * 100 + "%";
+        s.style.animationDuration = (7 + Math.random() * 7) + "s";
+        s.style.animationDelay = (-Math.random() * 10) + "s";
+        hearts.appendChild(s);
+      }
+    })();
+
+    (function boot() {
+      const raw = new URLSearchParams(location.search).get("invite");
+      if (!raw) return;
+      try {
+        const p = decodePayload(decodeURIComponent(raw));
+        currentLang = I18N[p.lang] ? p.lang : "tk";
+        setLang(currentLang);
+        creatorView.classList.add("hidden");
+        viewerView.classList.remove("hidden");
+        vEmoji.textContent = p.emoji || "💗";
+        vHeading.textContent = I18N[currentLang].ask(p.to || "Sen");
+        vMsg.textContent = p.msg || "";
+        vMeta.textContent = `${p.from || ""} • ${p.when || ""}`;
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
